@@ -1,0 +1,164 @@
+{% extends "layout.html" %}
+
+{% block additional_css %}
+<link rel="stylesheet" href="/static/styles/user.css">
+<link rel="stylesheet" href="/static/styles/pagination.css">
+<link rel="stylesheet" href="/static/styles/table.css">
+{% endblock %}
+{% block title %}Redacteuren{% endblock %}
+{% block body %}
+{% include "components/navbar.html" %}
+<main>
+  <div class="users-container container shadow mt-4">
+    <div class="mb-2">
+      <h2 class="m-0">Redacteuren</h2>
+    </div>
+
+    <div class="filter-container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <form method="GET" class="d-flex gap-2">
+        <input
+          type="text"
+          name="search"
+          value="{{ search_term }}"
+          id="table-search"
+          class="form-control px-3 py-1 text-sm"
+          placeholder="Zoek..."
+        />
+
+        <select name="user_filter" class="form-select">
+          <option value="" selected disabled>-- Filter --</option>
+          <option value="is_admin" {{ 'selected' if user_filter == 'is_admin' }}>Admin</option>
+          <option value="is_user" {{ 'selected' if user_filter == 'is_user' }}>Redacteur</option>
+        </select>
+
+        <select name="user_sort" class="form-select">
+          <option value="asc" {{ 'selected' if user_sort == 'asc' }}>Oplopend</option>
+          <option value="desc" {{ 'selected' if user_sort == 'desc' }}>Aflopend</option>
+        </select>
+
+        <div class="d-flex gap-2 filter-btns">
+          <input type="submit" class="btn btn-cta" value="Filter" />
+          {% if user_filter or search_term or user_sort == 'desc' %}
+            <a href="./" class="d-flex gap-2 justify-content-center align-items-center btn btn-light">Reset</a>
+          {% endif %}
+        </div>
+      </form>
+
+      <a href="./add" class="btn btn-primary">Toevoegen</a>
+    </div>
+
+    <table class="table border small my-2">
+      <thead class="table-header-custom">
+      <tr>
+        <th scope="col" class="text-center">
+          <input type="checkbox" id="select-all-checkbox" class="form-check-input"/>
+        </th>
+        <th scope="col" class="fw-600 text-muted">Naam</th>
+        <th scope="col" class="fw-600 text-muted">E-mail</th>
+        <th scope="col" class="fw-600 text-muted">Admin</th>
+        <th scope="col"></th>
+      </tr>
+      </thead>
+      <tbody>
+      {% if users %}
+        {% for user in users %}
+          <tr>
+            <td class="p-2 align-middle text-center">
+              <input type="checkbox" class="row-checkbox form-check-input" name="selected-users"
+                     value="{{ user.user_id }}"/>
+            </td>
+            <td class="p-2 align-middle">{{ user.display_name }}</td>
+            <td class="p-2 align-middle">{{ user.login }}</td>
+            <td class="p-2 align-middle">
+              <span class="badge {{ 'bg-success' if user.is_admin else 'bg-danger' }}">
+                {{ 'Ja' if user.is_admin else 'Nee' }}
+              </span>
+            </td>
+            <td class="p-2 align-middle text-end">
+              <div class="dropdown">
+                <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </button>
+                <ul class="dropdown-menu shadow p-1">
+                  <li>
+                    <a class="dropdown-item" href="./edit/{{ user.user_id }}" title="Edit User">
+                      <i class="fa-solid fa-pen-to-square small pe-2"></i>Wijzig
+                    </a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="./details/{{ user.user_id }}" title="View User">
+                      <i class="fa-solid fa-eye small pe-2"></i>Details
+                    </a>
+                  </li>
+                  <hr>
+                  <li>
+                    <button class="dropdown-item text-danger delete-btn"
+                            data-bs-toggle="modal"
+                            data-bs-target="#deleteModal"
+                            data-user-id="{{ user.user_id }}"
+                            data-user-name="{{ user.display_name }}">
+                      <i class="fa-solid fa-trash small pe-2"></i>Verwijder
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      {% else %}
+      <tr>
+        <td colspan="5" class="text-muted text-center py-4">
+          Geen gebruikers gevonden.
+        </td>
+      </tr>
+      {% endif %}
+      </tbody>
+    </table>
+
+    {% include "components/pagination.html" %}
+
+  </div>
+
+  <!-- Confirmation modal for user deletion -->
+  <div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header pt-3 pb-2">
+          <h4 class="modal-title">Bevestiging</h4>
+        </div>
+        <div class="modal-body py-2">
+          Weet je zeker dat je <strong id="modal-username"></strong> wilt verwijderen?
+        </div>
+        <div class="modal-footer pb-3">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuleren</button>
+          <a href="#" id="confirm-delete-btn" class="btn btn-danger">Verwijderen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Modal behavior for delete buttons
+        const deleteModal = document.getElementById('deleteModal');
+        deleteModal.addEventListener('show.bs.modal', (event) => {
+            const button = event.relatedTarget;
+            const userId = button.getAttribute('data-user-id');
+            const userName = button.getAttribute('data-user-name');
+
+            document.getElementById('modal-username').textContent = userName;
+            document.getElementById('confirm-delete-btn').href = `./delete/${userId}`;
+        });
+
+        // Select all checkboxes
+        const selectAllCheckbox = document.getElementById('select-all-checkbox');
+        const rowCheckboxes = document.querySelectorAll('.row-checkbox');
+
+        selectAllCheckbox.addEventListener('change', () => {
+            rowCheckboxes.forEach(checkbox => checkbox.checked = selectAllCheckbox.checked);
+        });
+    });
+</script>
+
+{% endblock %}

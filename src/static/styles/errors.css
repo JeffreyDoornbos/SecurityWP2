@@ -1,0 +1,14 @@
+.drop-behind {
+    z-index: -999;
+}
+
+.error-box::before {
+    color: var(--light_blue);
+    content: attr(data-error);
+    font-size: 20rem;
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -55%);
+    z-index: -1;
+}

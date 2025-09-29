@@ -1,0 +1,115 @@
+/* Allow scrolling on the body */
+html, body {
+    height: 100%; /* Allow the body to take full height */
+    margin: 0; /* Remove any default margin */
+    overflow-y: auto; /* Enable vertical scrolling when content overflows */
+    height: 100vh;
+}
+
+
+#Welkom-User{
+text-align: center;
+}
+
+.main-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.redacteuren-content {
+    width: 75%;
+}
+
+/* Card-like Container */
+.card-wrapper {
+    background-color: #ffffff; /* White card background */
+    border-radius: 12px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    padding: 20px; /* Inner padding */
+    margin: 20px auto; /* Center the card horizontally */
+    max-width: 90%; /* Restrict width */
+    box-sizing: border-box; /* Ensure padding doesn't expand container */
+    overflow: hidden; /* Prevent content overflow */
+}
+
+/* Scrollable Table Container */
+.card-wrapper .table-responsive {
+    /* Set a max height for the table */
+    overflow-y: auto; /* Add vertical scrolling if content exceeds max height */
+    border-radius: 8px; /* Ensure table corners are rounded */
+}
+
+/* Table Styling */
+.card-wrapper .table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+}
+
+.card-wrapper .table th,
+.card-wrapper .table td {
+    padding: 9px 6px; /* Spacing for table cells */
+    text-align: left;
+    border: none;
+}
+
+.card-wrapper .table th {
+    font-weight: 600;
+    color: #000000; /* Gray header text */
+    background-color: #f8f9fa; /* Light gray header background */
+    text-transform: capitalize;
+}
+
+.card-wrapper .table tr:nth-child(even) {
+    background-color: #f8f9fa; /* Alternate row background */
+}
+
+.card-wrapper .table tr:hover {
+    background-color: #eef2f7; /* Light hover effect */
+    transition: background-color 0.3s ease;
+}
+
+.card-wrapper .table td {
+    color: #343a40;
+    font-size: 14px;
+}
+
+.question-holder-table .question-holder-table-url{
+    display: block;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    text-wrap: nowrap;
+    width: 550px;
+}
+
+
+/* Container for Import/Export Buttons */
+.import-export-container {
+    display: flex; /* Use flexbox */
+    justify-content: space-between; /* Add space between buttons */
+    align-items: end; /* Align vertically */
+}
+
+
+/* Buttons Styling */
+.import-export-container .btn {
+    background-color: #002868; /* Navy blue button */
+    color: #ffffff; /* White text */
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+}
+
+.import-export-container .btn:hover {
+    background-color: #001a48; /* Slightly darker blue on hover */
+}
+
+/* Custom Button Width */
+.custom-width {
+    width: 100%;
+}

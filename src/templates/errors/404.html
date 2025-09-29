@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block additional_css %}
+    <link rel="stylesheet" href="/static/styles/errors.css">
+{% endblock %}
+{% block title %}Error 404: Pagina niet gevonden{% endblock %}
+{% block body %}
+    <main class="h-100 w-100 position-absolute top-0 drop-behind">
+        <div class="container-fluid container-center text-center h-100">
+            <div class="error-box" data-error="{{ data.code }}">
+                <h1 class="display-2 nunito-bold">Pagina niet gevonden</h1>
+                <p class="lead nunito-regular">De server kon de verzochte pagina op {{ data.address }} niet vinden</p>
+                <p><small class="small text-muted nunito-regular">HTTP 404: Not Found</small></p>
+                <a class="btn btn-primary nunito-regular" href="/questions">Home</a>
+            </div>
+        </div>
+    </main>
+{% endblock %}

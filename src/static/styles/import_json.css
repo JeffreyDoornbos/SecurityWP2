@@ -1,0 +1,13 @@
+.import-json {
+  display: flex;
+  flex-direction: column;
+  align-items: baseline;
+}
+
+.max-width {
+  width: 100%;
+}
+
+.custom-width {
+  width: 70%;
+}

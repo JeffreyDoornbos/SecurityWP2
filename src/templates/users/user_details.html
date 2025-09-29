@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block additional_css %}
+<link rel="stylesheet" href="/static/styles/user.css">
+{% endblock %}
+{% block title %}Redacteuren{% endblock %}
+{% block body %}
+  {% include "components/navbar.html" %}
+  <main>
+    <div class="container mt-4 d-flex justify-content-center align-items-center flex-grow-1">
+      <div class="card-profile shadow">
+        {% if user.login %}
+          <h2 class="mb-0">Redacteur</h2>
+
+          <div class="py-3">
+            <p><strong>Id:</strong> {{ user.user_id }}</p>
+            <p><strong>Naam:</strong> {{ user.display_name }}</p>
+            <p><strong>E-mail:</strong> {{ user.login }}</p>
+            <p><strong>Administrator:</strong> {{ 'Ja' if user.is_admin else 'Nee' }}</p>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <a href="../" class="text-decoration-none d-flex align-items-center">
+              <i class="fa-solid fa-arrow-left me-2"></i> <span>Terug</span>
+            </a>
+            <a href="../edit/{{ user.user_id }}" class="btn btn-primary">
+              <i class="fa-solid fa-pen-to-square me-2"></i> <span>Wijzig</span>
+            </a>
+          </div>
+        {% else %}
+          <p class="text-danger">Gebruiker bestaat niet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+{% endblock %}

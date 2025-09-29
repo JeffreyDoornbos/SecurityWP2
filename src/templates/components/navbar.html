@@ -1,0 +1,39 @@
+{% block additional_css %}<link rel="stylesheet" href="/static/styles/navbar.css">{% endblock %}
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container d-flex justify-content-between">
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center" href="{{ url_for('questions_blueprint.vf_overview') }}">
+      <img src="/static/images/testcorrect-logo.svg" alt="Logo" width="300px" height="auto" class="d-inline-block align-text-top">
+    </a>
+
+    <!-- Hamburger Menu Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- Left-Aligned Links -->
+      <ul class="navbar-nav me-auto d-flex flex-row">
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('questions_blueprint.vf_overview') }}">Vragen</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('prompts_blueprint.vf_overview') }}">Prompts</a>
+        </li>
+        {% if session.is_admin %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('users_blueprint.vf_dashboard') }}">Redacteuren</a>
+          </li>
+        {% endif %}
+      </ul>
+
+      <!-- Right-Aligned Links -->
+      <div class="d-flex align-items-center">
+        <p class="nunito-bold naam">{{ session.display_name }}</p>
+        <a class="nav-link logout" href="{{ url_for('users_blueprint.logout') }}">Log uit</a>
+      </div>
+    </div>
+  </div>
+</nav>

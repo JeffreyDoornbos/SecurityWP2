@@ -1,0 +1,55 @@
+.navbar {
+  box-shadow: 0px 6px 15px -2px rgba(0, 0, 0, 0.2); /* More prominent shadow */
+  background-color: #ffffff;
+  height: 75px;
+  margin-bottom: 20px;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  color: #041F74;
+  font-size: 1.5rem;
+}
+
+.navbar-nav .nav-link {
+  font-weight: bold;
+  color: #041F74 !important;
+  margin-right: 20px;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #0078FF !important;
+}
+
+.naam {
+  margin: 0;
+}
+
+.logout {
+  color: var(--all_red);
+  font-weight: bold;
+  margin-left: 30px;
+}
+
+.logout:hover {
+  color: var(--red);
+  font-weight: bold;
+}
+
+.collapse.navbar-collapse, 
+.collapsing {
+  padding: 10px !important; 
+  margin: 0 !important; 
+
+}
+
+.collapse.show {
+  background-color: #F8F9FA !important; 
+  padding: 10px !important; 
+}
+
+.navbar-collapse {
+  background-color: #F8F9FA !important; 
+  padding: 10px !important; 
+  margin: 0 !important;
+}

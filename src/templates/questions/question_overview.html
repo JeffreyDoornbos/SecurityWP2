@@ -1,0 +1,96 @@
+{% extends "layout.html" %}
+{% block additional_css %}
+<link rel="stylesheet" href="/static/styles/questions.css" >
+<link rel="stylesheet" href="/static/styles/import_json.css" >
+<link rel="stylesheet" href="/static/styles/user.css">
+<link rel="stylesheet" href="/static/styles/pagination.css">
+<link rel="stylesheet" href="/static/styles/table.css">
+{% endblock %}
+{% block title %}Vraagoverzicht{% endblock %}
+{% block body %}
+  {% include "components/navbar.html" %}
+  <main>
+    <div class="main-wrapper">
+      <div class="redacteuren-content">
+        <!-- Card Wrapper -->
+        <div class="card-wrapper">
+          <p>Aantal vragen <b>({{question_amount.question_amount}})</b></p>
+          <div class="table-responsive">
+          <table class="table table-responsive table-sm table-bordered table-hover">
+            <thead>
+              <tr class="table-primary">
+                <th scope="col">Vraag</th>
+                <th scope="col">Bloom</th>
+                <th scope="col">RTTI</th>
+                <th scope="col">Vak</th>
+                <th scope="col">Niveau</th>
+                <th scope="col">Jaar</th>
+                <th scope="col">Invoerdatum</th>
+              </tr>
+            </thead>
+            <tbody class="scroll-tbody">
+              {% if not questions %}
+              <tr>
+                <td colspan="7">
+                  <p>Geen vragen om te taxonomeren</p>
+                </td>
+              </tr>
+              {% endif %}
+              {% for question in questions %}
+                <tr>
+                  <td class="question-holder-table">
+                    {%if question.question %}
+                      <a title="{{ question.question }}" class="question-holder-table-url" href="{{ url_for('questions_blueprint.vf_question_details', question_id=question.question_id) }}" aria-label="View details for question {{ question.question_id }}">{{ question.question }}</a>
+                    {% endif %}
+                  </td>
+                  {% if question.bloom is none %}
+                    <td>-</td>
+                  {% else %}
+                    <td>{{ question.bloom }}</td>
+                  {% endif %}
+                  {% if question.rtti is none %}
+                    <td>-</td>
+                  {% else %}
+                    <td>{{ question.rtti }}</td>
+                  {% endif %}
+
+                  {% if question.vak is none %}
+                    <td>-</td>
+                  {% else %}
+                    <td>{{ question.vak|capitalize }}</td>
+                  {% endif %}
+
+                  {% if question.onderwijsniveau is none %}
+                    <td>-</td>
+                  {% else %}
+                    <td>{{ question.onderwijsniveau }}</td>
+                  {% endif %}
+
+                  {% if question.leerjaar is none %}
+                    <td>-</td>
+                  {% else %}
+                    <td>{{ question.leerjaar }}</td>
+                  {% endif %}
+                  
+                  {% if question.date_created is none %}
+                    <td>-</td>
+                  {% else %}
+                    <td>{{ question.date_created[:10] }}</td>
+                  {% endif %}
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        
+        {% include "components/pagination.html" %}
+      
+        <!-- Import/Export Buttons -->
+        <div class="import-export-container">
+          {% include "components/import_json.html" %}
+          {% include "components/export_json.html" %}
+        </div>
+      </div>
+    </div>
+  </main> 
+{% endblock %}

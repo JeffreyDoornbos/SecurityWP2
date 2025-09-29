@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block additional_css %}
+    <link rel="stylesheet" href="/static/styles/errors.css">
+{% endblock %}
+{% block title %}Error 403: Geen toegang{% endblock %}
+{% block body %}
+    <main class="h-100 w-100 position-absolute top-0 drop-behind">
+        <div class="container-fluid container-center text-center h-100">
+            <div class="error-box" data-error="{{ data.code }}">
+                <h1 class="display-2 nunito-bold">Verboden toegang!</h1>
+                <p class="lead nunito-regular">U heeft geen toegang tot de {{ data.page }} pagina</p>
+                <p><small class="small text-muted nunito-regular">HTTP 403: Forbidden</small></p>
+                <a class="btn btn-primary nunito-regular" href="/questions">Home</a>
+            </div>
+        </div>
+    </main>
+{% endblock %}

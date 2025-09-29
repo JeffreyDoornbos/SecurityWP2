@@ -1,0 +1,9 @@
+<div class="import-json-buttons d-flex flex-row">
+  <form enctype="multipart/form-data" method="POST" action="{{ url_for('questions_blueprint.check_uploaded_file') }}" class="import-json">
+    <div class="mb-3">
+      <label for="fileUpload" class="form-label nunito-regular">Selecteer een JSON-bestand om vragen te importeren</label>
+      <input type="file" id="fileUpload" name="importedQuestions" accept=".json" class="form-control" required>
+    </div>
+    <input class="btn btn-primary nunito-bold max-width" name="import" type="submit" value="Importeer">
+  </form> 
+</div>

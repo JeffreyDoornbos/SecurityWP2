@@ -1,0 +1,70 @@
+/* Colours as variables */
+
+/* Use @property for values used in animations / gradients */
+@property --button_gradient_main {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #041F74;
+}
+
+@property --button_gradient_hover {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #041F74;
+}
+
+@property --button_cta_gradient_hover {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #3dbb56;
+}
+
+:root {
+  /* Colors */
+  --dark_blue: #041F74;
+  --blue: #004DF5;
+  --light_blue: #F2F6FF;
+  --blue_grey: #C3D0ED;
+  --dark_green: #216A2F;
+  --green: #3DBB56;
+  --light_green: #e2f5e6;
+  --yellow: #FFE01B;
+  --red: #DC3545;
+  --light_red: #FFE5E5;
+  --all_red: #CF1B04;
+  --white: #FFFFFF;
+  --off_white: #F8FAFC;
+
+  --primary-color: var(--dark_blue);
+
+  /* Font Size */
+  --font-size-title: 3.125rem;  /* 50px in rem */
+  --font-size-title-sm: 1.375rem; /* 22px in rem */
+  --font-size-text-1: 1.5rem;  /* 24px in rem */
+  --font-size-text-2: 1.25rem;  /* 20px in rem */
+  --font-size-text-3: 1.125rem;  /* 18px in rem */
+  --font-size-text-4: 1rem;  /* 16px in rem */
+
+  /* Line Height */
+  --line-height-title: 3.4375rem;  /* 55px in rem */
+  --line-height-title-sm: 1.75rem; /* 28px in rem */
+  --line-height-text-1: 2rem;  /* 32px in rem */
+  --line-height-text-2: 1.75rem;  /* 28px in rem */
+  --line-height-text-3: 1.5rem;  /* 24px in rem */
+  --line-height-text-4: 1.25rem; /* 20px in rem */
+
+  /* Font Weight */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Border Radius */
+  --border-radius-sm: 5px;
+  --border-radius-m: 8px;
+  --border-radius: 10px;
+
+  /* Buttons */
+  --button-cta-text-color: white;
+  --button-cta-background-color: #3dbb56;
+  --button-cta-background-gradient: #006314;
+}

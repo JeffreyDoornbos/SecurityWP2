@@ -1,0 +1,32 @@
+/* Allow scrolling on the body */
+html, body {
+  height: 100%; /* Allow the body to take full height */
+  margin: 0; /* Remove any default margin */
+  overflow-y: auto; /* Enable vertical scrolling when content overflows */
+}
+
+
+.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
+  margin-bottom: 0 !important;
+}
+
+main {
+  background-image: url("../images/bg-triangles.svg");
+  background-size: contain;
+  height: 100vh;
+}
+
+.users-container {
+  background-color: var(--white);
+  border-radius: 10px;
+  padding: 31px 40px;
+  width: 100%;
+}
+
+.card-profile {
+  background-color: var(--white);
+  border-radius: 10px;
+  padding: 31px 40px;
+  width: 100%;
+  max-width: 540px;
+}

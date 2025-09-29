@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+{% block additional_css %}
+<link rel="stylesheet" href="/static/styles/question.css">
+{% endblock %}
+{% block title %}{{ question.question_id }}{% endblock %}
+{% block body %}
+{% include "components/navbar.html" %}
+	<main>
+		<div class="d-flex flex-column justify-content-center align-items-center">
+			<div class="main-wrapper">
+				<section>
+          <div class="d-flex gap">
+            <p class="bold">Vraag:</p>
+            <p>{{ question.question }}</p>
+          </div>
+          <div class="d-flex gap">
+            <p class="bold">Antwoord:</p>
+            <p>{{ question.answer }}</p>
+          </div>
+				</section>
+        <hr class="solid">
+				<section>
+          <div class="d-flex gap">
+            <p class="bold">Taxonomie:</p>
+            {% if prompt.taxonomy == "rtti" %}
+              <p>{{ prompt.taxonomy.upper() }}</p>
+            {% else %}
+              <p>{{ prompt.taxonomy.capitalize() }}</p>
+            {% endif %}
+          </div>
+          <div class="d-flex gap">
+            <p class="bold">Prompt:</p>
+            <p>{{ prompt.prompt_name }}</p>
+          </div>
+          <div class="d-flex gap">
+            <p class="bold">LLM:</p>
+            <p>{{ model }}</p>
+          </div>
+        </section>
+        <hr class="solid">
+        <section>
+          <div class="d-flex gap">
+            <p class="bold">Voorstel:</p>
+            <p>{{ result.niveau }}</p>
+          </div>
+          <div class="d-flex gap">
+            <p class="bold">Uitleg:</p>
+            <p>{{ result.uitleg }}</p>
+          </div>
+				</section>
+        <hr class="solid">
+        <form action="{{ url_for('questions_blueprint.process_user_request', question_id=question.question_id) }}" method="POST">
+					<div class="gap d-flex align-items-baseline">
+            <input class="btn btn-danger nunito-bold" name="decline" type="submit" value="Genereer nieuw voorstel">
+						<input class="btn btn-primary nunito-bold" name="accept" type="submit" value="Accepteer voorstel">
+					</div>
+        </form>  
+			</div>
+		</div>
+	</main>
+{% endblock %}

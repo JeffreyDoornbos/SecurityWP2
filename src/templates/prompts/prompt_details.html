@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block additional_css %}<link rel="stylesheet" href="/static/styles/prompt.css">{% endblock %}
+{% block title %}Prompt Details{% endblock %}
+{% block body %}
+  {% include "components/navbar.html" %}
+
+<div class="container content-container">
+  <div class="content-title">Prompt details</div>
+  
+  <div class="prompt-title">{{ prompt['prompt_name'] }}</div>
+  <div class="prompt-description">{{ prompt['prompt'] }}</div>
+  
+  <!-- Details Section -->
+  <dl class="details-section">
+    <dt>Taxonomie:</dt>
+    {% if prompt['taxonomy'] == 'bloom' %}
+      <dd>{{ prompt['taxonomy']|capitalize }}</dd><br>
+    {% else %}
+      <dd>{{ prompt['taxonomy']|upper }}</dd><br>
+    {% endif %}
+    <dt>Redacteur:</dt>
+    {% if prompt['user_name'] %}
+      <dd>{{ prompt['user_name'] }}</dd><br>
+    {% else %}
+      <dd>Onbekend</dd><br>
+    {% endif %}
+    <dt>Aangemaakt:</dt><dd>{{ prompt['date_created'][:10] }}</dd><br>
+    <dt>Toetsvragen gecategoriseerd:</dt><dd>{{ prompt['questions_count'] }}</dd><br>
+    <dt>Toetsvragen correct:</dt><dd>{{ prompt['questions_correct'] }}</dd><br>
+    <dt>Slagingspercentage:</dt><dd>{{ prompt['accuracy'] }}%</dd><br>
+  </dl>
+
+  {% if session.is_admin %}
+    <div class="button-container">
+      <form action="/prompts/delete/{{ prompt['prompt_id'] }}" method="post">
+        <button type="submit" class="button">Verwijderen</button>
+      </form>
+    </div>
+  {% endif %}
+  
+</div>
+
+{% endblock %}

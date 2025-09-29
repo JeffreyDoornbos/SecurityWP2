@@ -1,0 +1,26 @@
+{% if total_pages > 1 %}
+  <nav class="pagination w-100 d-flex justify-content-center">
+    <a class="pagination__arrow pagination__prev-link {% if current_page <= 1 %}pagination__prev-link--disabled{% endif %}"
+        href="{% if current_page > 1 %}?page={{ current_page - 1 }}{% else %}#{% endif %}&{% for key, value in request.args.items() if key != 'page' %}{{ key }}={{ value }}&{% endfor %}">
+      <i class="fa-solid fa-chevron-left"></i>
+      <span class="pagination__link-text">Vorige</span>
+    </a>
+
+    {% set links_range = 2 %}
+    {% set start_page = (current_page - links_range) if (current_page - links_range) > 1 else 1 %}
+    {% set end_page = (current_page + links_range) if (current_page + links_range) < total_pages else total_pages %}
+
+    {% for page in range(start_page, end_page + 1) %}
+      <a class="pagination__link pagination__number-link {% if page == current_page %}pagination__link--active{% endif %}"
+          href="?page={{ page }}{% for key, value in request.args.items() if key != 'page' %}&{{ key }}={{ value }}{% endfor %}">
+        {{ page }}
+      </a>
+    {% endfor %}
+
+    <a class="pagination__arrow pagination__next-link {% if current_page >= total_pages %}pagination__next-link--disabled{% endif %}"
+        href="{% if current_page < total_pages %}?page={{ current_page + 1 }}{% else %}#{% endif %}&{% for key, value in request.args.items() if key != 'page' %}{{ key }}={{ value }}&{% endfor %}">
+      <span class="pagination__link-text">Volgende</span>
+      <i class="fa-solid fa-chevron-right"></i>
+    </a>
+  </nav>
+{% endif %}

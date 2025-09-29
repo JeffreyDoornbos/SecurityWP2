@@ -1,0 +1,27 @@
+.table {
+  border-radius: calc(0.5em - 2px);
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+tbody tr:nth-last-child(1) {
+  border-bottom: 0 transparent;
+}
+
+.th-checkbox {
+  width: 60px;
+}
+
+.dropdown-toggle::after {
+  display: none;
+}
+
+.dropdown-item:focus,
+.dropdown-item:hover {
+  background: var(--light_blue);
+}
+
+.dropdown-item.delete-btn:focus,
+.dropdown-item.delete-btn:hover {
+  background: var(--light_red) !important;
+}

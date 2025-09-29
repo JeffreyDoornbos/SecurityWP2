@@ -1,0 +1,8 @@
+<div class="import-json-buttons d-flex flex-row">
+  <form method="POST" action="{{ url_for('questions_blueprint.export_file') }}">
+    <div class="d-flex flex-column">
+      <p>Exporteer getaxonomeerde vragen <b>({{export_amount.export_amount}})</b></p>
+      <input class="btn btn-primary nunito-bold " name="export" type="submit" value="Exporteer">
+    </div>
+  </form> 
+</div>

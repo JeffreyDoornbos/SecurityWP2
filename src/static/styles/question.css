@@ -1,0 +1,16 @@
+.main-wrapper {
+  margin-top: 5rem;
+  width: 70%;
+}
+
+.gap {
+  gap: 10px;
+}
+
+.bold {
+  font-weight: var(--font-weight-bold);
+}
+
+.form-select {
+  width: 240px;
+}

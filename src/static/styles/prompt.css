@@ -1,0 +1,139 @@
+/* Allow scrolling on the body */
+html, body {
+  background-image: url("../images/bg-triangles.svg");
+  background-size: contain;
+  height: 100vh;
+}
+
+/* Card-like Table Container */
+.container-prompt {
+  background-color: #ffffff; /* Card background color */
+  border-radius: 12px; /* Rounded corners */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  padding: 20px; /* Inner padding */
+  margin: 20px auto; /* Center the container horizontally */
+  overflow: hidden; /* Prevent content overflow */
+  max-width: 1200px; /* Width of the card container */
+}
+
+
+/* General Table Styling */
+.table {
+  width: 100%;
+  border-collapse: separate; /* Space between cells */
+  border-spacing: 0;
+  border-radius: 8px;
+}
+
+.table th,
+.table td {
+  padding: 12px 16px;
+  text-align: left;
+  border: none;
+}
+
+.table th {
+  font-weight: 600;
+  color: #000000;
+  background-color: #f8f9fa; /* Header background */
+  text-transform: capitalize;
+}
+
+.table tr:nth-child(even) {
+  background-color: #f8f9fa; /* Alternating row color */
+}
+
+.table tr:hover {
+  background-color: #eef2f7; /* Hover effect */
+  transition: background-color 0.3s ease;
+}
+
+.table td {
+  color: #000000;
+  font-size: 14px;
+}
+
+/* Header Styling */
+.table-header-custom {
+  font-weight: bold;
+  color: #6c757d;
+  background-color: #f8f9fa;
+}
+
+
+.form-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.form-container {
+  max-width: 600px;
+  margin: 0 auto;
+  margin-top: 20px;
+  background-color: #ffffff; /* Card background color */
+  border-radius: 12px; /* Rounded corners */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  padding: 20px; /* Inner padding */
+  margin: 20px auto; /* Center the container horizontally */
+  overflow: hidden; /* Prevent content overflow */
+  max-width: 50%; /* Width of the card container */
+}
+
+  /* Content styling */
+  .content-container {
+    max-width: 800px;
+    margin: 20px auto;
+  }
+
+  .content-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+
+  .prompt-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .prompt-description {
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  .json-format {
+    font-family: monospace;
+    white-space: pre-wrap;
+    margin-bottom: 20px;
+  }
+
+  .details-section {
+    margin-top: 20px;
+    font-size: 16px;
+    background-color: #ffffff; /* Card background color */
+  border-radius: 12px; /* Rounded corners */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  padding: 20px; /* Inner padding */
+  margin: 20px auto; /* Center the container horizontally */
+  overflow: hidden; /* Prevent content overflow */
+  max-width: 100%; /* Width of the card container */
+  }
+
+  .details-section dt {
+    font-weight: bold;
+    display: inline;
+  }
+
+  .details-section dd {
+    display: inline;
+    margin-left: 10px;
+  }
+  
+  /* Button container */
+  .button-container {
+    text-align: right;
+    margin-top: 20px;
+  }

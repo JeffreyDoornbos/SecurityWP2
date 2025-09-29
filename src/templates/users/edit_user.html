@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+{% block additional_css %}
+<link rel="stylesheet" href="/static/styles/user.css">
+{% endblock %}
+{% block title %}Redacteur Bewerken{% endblock %}
+{% block body %}
+{% include "components/navbar.html" %}
+<main>
+  <div class="container mt-4 d-flex justify-content-center align-items-center flex-grow-1">
+    <div class="card-profile shadow">
+      {% if user.login %}
+
+      <div class="d-flex align-items-center gap-2">
+        <a href="../" class="text-decoration-none d-flex align-items-center">
+          <i class="fa-solid fa-arrow-left me-2"></i> <span>Back</span>
+        </a>
+
+        <h2>Wijzig Redacteur</h2>
+      </div>
+
+      <form method="POST" action="/users/edit/{{ user.user_id }}">
+        <div class="d-flex flex-column py-4 gap-3">
+          <div class="input-container">
+            <label for="name" class="form-label">Naam</label>
+            <input
+                type="text"
+                name="name"
+                id="name"
+                class="form-control"
+                value="{{ user.display_name }}"
+                required
+            >
+          </div>
+          <div class="input-container">
+            <label for="email" class="form-label">Email</label>
+            <input
+                type="email"
+                name="email"
+                id="email"
+                class="form-control"
+                value="{{ user.login }}"
+                required
+            >
+          </div>
+          <div class="input-container">
+            <label for="password" class="form-label">Wachtwoord</label>
+            <input
+                type="password"
+                name="password"
+                id="password"
+                class="form-control"
+            >
+          </div>
+          <div class="input-container">
+            <input
+                type="checkbox"
+                name="is_admin"
+                id="is_admin"
+                class="form-check-input"
+                {% if user.is_admin %}checked{% endif %}
+            >
+            <label for="is_admin" class="form-label user-select-none ps-2">Admin</label>
+          </div>
+        </div>
+
+        <div class="d-flex">
+          <input type="submit" name="submit"
+                 class="btn d-flex flex-grow-1 justify-center space-x-2 btn-md btn-cta"
+                 value="Opslaan"/>
+        </div>
+      </form>
+      {% else %}
+      <a href="../" class="text-decoration-none d-flex align-items-center">
+        <i class="fa-solid fa-arrow-left me-2"></i> <span>Terug</span>
+      </a>
+      <p class="text-danger pt-4">Gebruiker bestaat niet.</p>
+      {% endif %}
+    </div>
+  </div>
+</main>
+{% endblock %}

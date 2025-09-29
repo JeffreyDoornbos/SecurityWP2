@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% block additional_css %}<link rel="stylesheet" href="/static/styles/prompt.css">{% endblock %}
+{% block title %}Prompts{% endblock %}
+{% block body %}
+  {% include "components/navbar.html" %}
+  <div class="container-prompt">
+    <div class="container mt-4">
+      <!-- Table Structure -->
+      <table class="table table-bordered">
+        <thead class="table-header-custom">
+          <tr>
+            <th scope="col">Prompt</th>
+            <th scope="col">Taxonomie</th>
+            <th scope="col">Redacteur</th>
+            <th scope="col">Toetsvragen ingedeeld</th>
+            <th scope="col">Correct</th>
+            <th scope="col">Acties</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for prompt in prompts %}
+          <tr>
+            <td>{{ prompt['prompt_name'] }}</td>
+            {% if prompt['taxonomy'] == 'bloom' %}
+              <td>{{ prompt['taxonomy']|capitalize }}</td>
+            {% else %}
+              <td>{{ prompt['taxonomy']|upper }}</td>
+            {% endif %}
+            {% if prompt['user_name'] %}
+              <td>{{ prompt['user_name'] }}</td>
+            {% else %}
+              <td>Onbekend</td>
+            {% endif %}
+            <td>{{ prompt['questions_count'] }}</td>
+            <td>{{ prompt['accuracy']}}%</td>
+            <td>
+              <a href="/prompts/details/{{ prompt['prompt_id'] }}" class="btn btn-secondary">Details</a>
+            </td>          
+          </tr>
+          {% endfor %}
+        </tbody>      
+      </table>
+    
+      <div class="d-flex justify-content-between align-items-baseline mt-3">
+        <a href="/prompts/add" class="button">Nieuwe prompt toevoegen</a>
+      </div>      
+  </div>
+</div>
+{% endblock %}
