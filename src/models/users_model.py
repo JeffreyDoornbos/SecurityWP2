@@ -9,12 +9,33 @@ class UserModel(Model):
         base_user_query = "SELECT user_id, display_name, login, is_admin FROM users"
         user_query = self.add_conditions(base_user_query, search_term, user_filter)
         
-        if user_sort:
-            user_query += f" ORDER BY user_id {user_sort}"
-            
+        # Alleen ASC of DESC toestaan als sorteer richting
+        order_dir = "DESC"
+        if user_sort and isinstance(user_sort, str) and user_sort.upper() in ("ASC", "DESC"):
+            order_dir = user_sort.upper()
+
+        # Alleen vooraf gedefinieerde kolommen toestaan voor ORDER BY
+        toegestane_kolommen = {"user_id", "display_name", "login", "is_admin"}
+        order_column = "user_id"
+        if hasattr(self, "_order_column") and self._order_column in toegestane_kolommen:
+            order_column = self._order_column
+
+        user_query += f" ORDER BY {order_column} {order_dir}"
+        
+        # LIMIT en OFFSET forceren naar integers en als parameters gebruiken
         if limit_enabled:
-            user_query += f" LIMIT {limit} OFFSET {offset}"
-        users = self.open_connection().query(user_query).close_connection().result
+            try:
+                limit_val = int(limit)
+                offset_val = int(offset)
+            except Exception:
+                limit_val = 10
+                offset_val = 0
+            user_query += " LIMIT ? OFFSET ?"
+            params = (limit_val, offset_val)
+        else:
+            params = None
+
+        users = self.open_connection().query(user_query, *params if params else ()).close_connection().result
         
         base_user_count_query = "SELECT COUNT(*) FROM users"
         query = self.add_conditions(base_user_count_query, search_term, user_filter)
